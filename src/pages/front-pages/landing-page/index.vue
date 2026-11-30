@@ -17,15 +17,56 @@ const whatsappUrl = 'https://wa.me/59167369293?text=Hola%2C%20quiero%20mi%20cons
 const benefits = [
   {
     title: 'Ahorra tiempo',
+    desc: 'Ventas, cierres de caja y reportes en minutos, sin cuadernos ni planillas a mano.',
     icon: 'ri-time-line',
   },
   {
     title: 'Evita pérdidas',
+    desc: 'Control de inventario por sucursal, arqueos de caja y alertas de faltantes.',
     icon: 'ri-shield-check-line',
   },
   {
     title: 'Vende más',
+    desc: 'Reportes de lo que más se vende, créditos a clientes y seguimiento por WhatsApp.',
     icon: 'ri-line-chart-line',
+  },
+]
+
+const sectors = [
+  {
+    title: 'Sistema para farmacias',
+    desc: 'Ventas, inventario por lote y vencimiento, compras y caja.',
+    icon: 'ri-capsule-line',
+  },
+  {
+    title: 'Sistema para clínicas y consultorios',
+    desc: 'Pacientes, citas, historias clínicas y cobros.',
+    icon: 'ri-stethoscope-line',
+  },
+  {
+    title: 'Sistema para restaurantes y bares',
+    desc: 'Mesas, comandas a cocina y barra, impresión de tickets y app para garzones.',
+    icon: 'ri-restaurant-line',
+  },
+  {
+    title: 'Sistema para licorerías y tiendas',
+    desc: 'Punto de venta, códigos de barras, inventario y varias sucursales.',
+    icon: 'ri-store-2-line',
+  },
+]
+
+const faqs = [
+  {
+    q: '¿Funciona en celular?',
+    a: 'Sí. Los sistemas son web: funcionan en computadora, tablet y celular.',
+  },
+  {
+    q: '¿Qué incluye la auditoría gratis?',
+    a: 'Revisamos cómo manejas hoy tus ventas, caja e inventario y te mostramos qué sistema te ayuda, sin compromiso.',
+  },
+  {
+    q: '¿Atienden fuera de Santa Cruz?',
+    a: 'Sí, trabajamos con negocios de toda Bolivia de forma remota.',
   },
 ]
 
@@ -56,6 +97,7 @@ const portfolio = [
         <VSpacer />
         <div class="nav-links">
           <a href="#soluciones">Soluciones</a>
+          <a href="#sistemas">Sistemas</a>
           <a href="#clientes">Clientes</a>
         </div>
         <VBtn
@@ -80,11 +122,11 @@ const portfolio = [
           </VChip>
 
           <h1>
-            Ahorra. Controla. Vende más.
+            Sistemas de ventas, inventario y caja para tu negocio
           </h1>
 
           <p>
-            Sistemas web listos para ventas, inventario, caja y reportes.
+            Ahorra. Controla. Vende más. Sistemas web para farmacias, clínicas, restaurantes, licorerías y tiendas en Santa Cruz y toda Bolivia.
           </p>
 
           <div class="hero-actions">
@@ -140,6 +182,9 @@ const portfolio = [
               size="30"
             />
             <h3>{{ benefit.title }}</h3>
+            <p class="solution-desc">
+              {{ benefit.desc }}
+            </p>
             <a
               :href="whatsappUrl"
               target="_blank"
@@ -151,6 +196,30 @@ const portfolio = [
                 icon="ri-whatsapp-line"
               />
             </a>
+          </article>
+        </div>
+      </section>
+
+      <section
+        id="sistemas"
+        class="solutions-section"
+      >
+        <h2>Sistemas por tipo de negocio.</h2>
+
+        <div class="solution-grid sector-grid">
+          <article
+            v-for="sector in sectors"
+            :key="sector.title"
+            class="solution-card"
+          >
+            <VIcon
+              :icon="sector.icon"
+              size="30"
+            />
+            <h3>{{ sector.title }}</h3>
+            <p class="solution-desc">
+              {{ sector.desc }}
+            </p>
           </article>
         </div>
       </section>
@@ -170,6 +239,23 @@ const portfolio = [
           >
             {{ item }}
           </span>
+        </div>
+      </section>
+
+      <section
+        id="preguntas"
+        class="portfolio-section faq-section"
+      >
+        <div class="section-kicker">
+          Preguntas frecuentes
+        </div>
+        <div
+          v-for="item in faqs"
+          :key="item.q"
+          class="faq-item"
+        >
+          <h3>{{ item.q }}</h3>
+          <p>{{ item.a }}</p>
         </div>
       </section>
 
@@ -401,6 +487,10 @@ const portfolio = [
     background: #1d9bf0;
   }
 
+  &:nth-child(4) {
+    background: #10b981;
+  }
+
   h3 {
     font-size: 1.2rem;
     font-weight: 900;
@@ -480,7 +570,36 @@ const portfolio = [
   background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.96) 35%);
 }
 
+.solution-desc {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  margin-block: -0.4rem 0.8rem;
+}
+
+.faq-section {
+  text-align: start;
+}
+
+.faq-item {
+  padding-block: 0.6rem;
+
+  h3 {
+    font-size: 1.05rem;
+    margin: 0 0 0.25rem;
+  }
+
+  p {
+    color: #475569;
+    margin: 0;
+  }
+}
+
 @media (min-width: 768px) {
+  .solution-grid.sector-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .mobile-landing {
     padding-block-end: 2rem;
   }

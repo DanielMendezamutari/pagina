@@ -1,0 +1,19 @@
+User-agent: *
+Allow: /$
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /access-control
+Disallow: /not-authorized
+Disallow: /dashboards
+Disallow: /apps
+Disallow: /pages
+Disallow: /forms
+Disallow: /tables
+Disallow: /charts
+Disallow: /components
+Disallow: /extensions
+Disallow: /wizard-examples
+Disallow: /front-pages
+
+Sitemap: https://ribersoft.com/sitemap.xml
